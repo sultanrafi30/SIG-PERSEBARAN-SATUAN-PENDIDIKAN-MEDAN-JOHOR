@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Project - SIG Medan Johor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="url"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 400;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit {
+            background: #667eea;
+            color: white;
+            flex: 1;
+        }
+        .btn-submit:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-reset {
+            background: #ecf0f1;
+            color: #333;
+            flex: 1;
+        }
+        .btn-reset:hover {
+            background: #d5dbdb;
+        }
+        .info-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+            margin-left: 5px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📍 Informasi Project</h2>
+        
+        <form id="projectForm" action="/api/submit-project" method="POST">
+            <!-- Section 1: Basic Information -->
+            <div class="form-group form-row">
+                <div>
+                    <label for="judul">Judul Project <span class="required">*</span></label>
+                    <input type="text" id="judul" name="judul" value="SIG Medan Johor" required>
+                </div>
+                <div>
+                    <label for="kode">Kode Project <span class="required">(Opsional)</span></label>
+                    <input type="text" id="kode" name="kode" value="SIG-MDJ-2026">
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group form-row full">
+                <div>
+                    <label for="deskripsi">Deskripsi <span class="required">*</span></label>
+                    <textarea id="deskripsi" name="deskripsi" required>Sistem Informasi Geografis (GIS) untuk visualisasi dan analisis spasial institusi pendidikan di kawasan Medan Johor. Aplikasi ini dilengkapi dengan fitur analisis buffer/radius, distance matrix, analisis area dengan polygon overlay, dan visualisasi heatmap untuk analisis kepadatan sekolah. Menggunakan teknologi PostGIS untuk proses spasial dan Leaflet.js untuk visualisasi peta interaktif.</textarea>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group form-row">
+                <div>
+                    <label for="kategori">Kategori <span class="required">*</span></label>
+                    <select id="kategori" name="kategori" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="web-app">Web Application</option>
+                        <option value="mobile-app">Mobile App</option>
+                        <option value="desktop-app">Desktop App</option>
+                        <option value="ai-ml">AI/ML</option>
+                        <option value="iot">IoT</option>
+                        <option value="game-dev">Game Development</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="gis" selected>Sistem Informasi Geografis</option>
+                        <option value="cybersecurity">CyberSecurity</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tahun">Tahun <span class="required">*</span></label>
+                    <input type="text" id="tahun" name="tahun" value="2026" required>
+                </div>
+            </div>
+
+            <!-- Technologies -->
+            <div class="form-group form-row full">
+                <div>
+                    <label for="teknologi">Teknologi yang Digunakan <span class="required">*</span></label>
+                    <input type="text" id="teknologi" name="teknologi" value="Node.js, Express.js, PostgreSQL, PostGIS, Leaflet.js v1.9.4, Leaflet.Heat, HTML5, CSS3, JavaScript ES6, Bootstrap" required>
+                    <p class="info-text">Pisahkan dengan koma (,)</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Links & Resources -->
+            <div class="section-title">🔗 Links & Resources</div>
+
+            <div class="form-group form-row">
+                <div>
+                    <label for="url-demo">URL Demo</label>
+                    <input type="url" id="url-demo" name="url_demo" placeholder="https://example.com/demo">
+                </div>
+                <div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-demo" name="show_demo">
+                        <label for="show-demo">Tampilkan di halaman public</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-row">
+                <div>
+                    <label for="url-github">URL Repository (GitHub)</label>
+                    <input type="url" id="url-github" name="url_github" placeholder="https://github.com/username/sig-medan-johor">
+                </div>
+                <div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-github" name="show_github">
+                        <label for="show-github">Tampilkan di halaman public</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-row">
+                <div>
+                    <label for="url-video">URL Video (YouTube)</label>
+                    <input type="url" id="url-video" name="url_video" placeholder="https://youtube.com/watch?v=...">
+                </div>
+                <div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-video" name="show_video">
+                        <label for="show-video">Tampilkan di halaman public</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">✓ Submit Project</button>
+                <button type="reset" class="btn-reset">↺ Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            console.log('Form Data:', data);
+            alert('✓ Project information submitted successfully!\n\n' + JSON.stringify(data, null, 2));
+        });
+    </script>
+</body>
+</html>

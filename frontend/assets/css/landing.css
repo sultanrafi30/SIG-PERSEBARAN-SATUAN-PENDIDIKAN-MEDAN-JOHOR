@@ -1,0 +1,295 @@
+/* ============================================================
+   landing.css - Stylesheet Landing Page SIG Satuan Pendidikan
+   Politeknik Negeri Medan - Program Studi TRPL
+============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap");
+
+/* ── CSS Variables ────────────────────────────────────────── */
+:root {
+  --lp-primary: #00d2ff;
+  --lp-secondary: #3a7bd5;
+  --lp-bg-dark: #0a0f1d;
+  --lp-bg-card: rgba(255, 255, 255, 0.05);
+  --lp-border: rgba(255, 255, 255, 0.1);
+  --lp-text-main: #f8f9fa;
+  --lp-text-muted: #a0aec0;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+body.landing-page {
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+  background: var(--lp-bg-dark);
+  background-image:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(58, 123, 213, 0.15),
+      transparent 25%
+    ),
+    radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.15), transparent 25%);
+  color: var(--lp-text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.lp-navbar {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--lp-border);
+  background: rgba(10, 15, 29, 0.8);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.lp-navbar .navbar-brand {
+  color: var(--lp-text-main);
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lp-navbar .navbar-brand i {
+  color: var(--lp-primary);
+  font-size: 1.8rem;
+}
+
+.lp-navbar .nav-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--lp-text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── Hero Section ─────────────────────────────────────────── */
+.lp-hero {
+  padding: 6rem 0 4rem;
+  text-align: center;
+  position: relative;
+}
+
+.lp-hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(
+    circle,
+    rgba(58, 123, 213, 0.2) 0%,
+    transparent 60%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lp-hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba(0, 210, 255, 0.1);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  color: var(--lp-primary);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.lp-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  background: -webkit-linear-gradient(0deg, #fff, var(--lp-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lp-hero-desc {
+  font-size: 1.2rem;
+  color: var(--lp-text-muted);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+/* ── CTA Button ───────────────────────────────────────────── */
+.lp-btn-primary {
+  background: linear-gradient(135deg, var(--lp-secondary), var(--lp-primary));
+  color: #fff;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+}
+
+.lp-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(0, 210, 255, 0.4);
+  color: #fff;
+}
+
+.lp-btn-primary i {
+  transition: transform 0.3s ease;
+}
+
+.lp-btn-primary:hover i {
+  transform: translateX(5px);
+}
+
+/* ── Quick Stats ──────────────────────────────────────────── */
+.lp-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+}
+
+.lp-stat-item {
+  text-align: center;
+}
+
+.lp-stat-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.lp-stat-label {
+  font-size: 0.9rem;
+  color: var(--lp-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* ── Features Section ─────────────────────────────────────── */
+.lp-features {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.lp-section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.lp-feature-card {
+  background: var(--lp-bg-card);
+  border: 1px solid var(--lp-border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.lp-feature-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(0, 210, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.lp-feature-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 210, 255, 0.1);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--lp-primary);
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.lp-feature-card:hover .lp-feature-icon {
+  background: var(--lp-primary);
+  color: #fff;
+  transform: scale(1.1) rotate(5deg);
+}
+
+.lp-feature-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.lp-feature-desc {
+  color: var(--lp-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ── Tech Stack & Footer ──────────────────────────────────── */
+.lp-footer {
+  margin-top: auto;
+  padding: 3rem 0;
+  border-top: 1px solid var(--lp-border);
+  text-align: center;
+}
+
+.lp-tech-stack {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  opacity: 0.6;
+  flex-wrap: wrap;
+}
+
+.lp-tech-item {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lp-footer-text {
+  color: var(--lp-text-muted);
+  font-size: 0.9rem;
+}
+
+.lp-footer-text strong {
+  color: #fff;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .lp-hero-title {
+    font-size: 2.5rem;
+  }
+  .lp-stats {
+    gap: 1.5rem;
+  }
+  .lp-stat-num {
+    font-size: 2rem;
+  }
+}
